@@ -97,3 +97,22 @@ export interface ResumeData {
   certifications: CertificationsData;
   projects: ProjectsData;
 }
+
+export type SectionId = keyof ResumeData;
+
+export interface PageConfig {
+  maxWidth: number;
+  maxHeight: number;
+  paddingTop: number;
+  paddingBottom: number;
+}
+
+export interface ResumeConfig {
+  page: PageConfig;
+  dividerHeight: number;
+  sectionOrder: SectionId[];
+}
+
+export interface ResumeFile extends ResumeData {
+  config: ResumeConfig;
+}

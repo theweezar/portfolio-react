@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import type { PersonalData } from "../../types/resume";
+import type { PersonalData } from "../../../../types/resume";
 
 interface Props {
   data: PersonalData;

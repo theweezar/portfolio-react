@@ -1,36 +1,23 @@
 import { useState } from "react";
 import resumeData from "../../data/resumeData.json";
-import type { ResumeData } from "../../types/resume";
-import { usePagination } from "../../hooks/usePagination";
-import MeasureContainer from "./MeasureContainer";
-import ResumeSection from "./ResumeSections";
-import Page from "./Page";
+import type { ResumeFile } from "../../types/resume";
+import { RESUME_LAYOUTS, type LayoutKey } from "./layouts/registry";
+import LayoutSwitcher from "./LayoutSwitcher";
 import PrintControls from "./PrintControls";
 
-const data = resumeData as unknown as ResumeData;
+const { config, ...data } = resumeData as unknown as ResumeFile;
 
 export default function Resume() {
-  const { getRef, pages } = usePagination(data);
+  const [layoutKey, setLayoutKey] = useState<LayoutKey>("singleColumn");
   const [hasBorder, setHasBorder] = useState(true);
 
+  const ActiveLayout = RESUME_LAYOUTS[layoutKey].component;
+
   return (
-    <div className="flex justify-center py-6 print:py-0">
-      <MeasureContainer data={data} getRef={getRef} />
-      <div>
-        {pages.map((page, pageIdx) => (
-          <Page key={pageIdx} hasBorder={hasBorder}>
-            {page.map((block, blockIdx) => (
-              <ResumeSection
-                key={`${block.sectionId}-${blockIdx}`}
-                sectionId={block.sectionId}
-                data={data}
-                itemIndices={block.itemIndices}
-              />
-            ))}
-          </Page>
-        ))}
-      </div>
+    <>
+      <ActiveLayout data={data} config={config} hasBorder={hasBorder} />
       <PrintControls hasBorder={hasBorder} onToggleBorder={() => setHasBorder((v) => !v)} />
-    </div>
+      <LayoutSwitcher value={layoutKey} onChange={setLayoutKey} />
+    </>
   );
 }

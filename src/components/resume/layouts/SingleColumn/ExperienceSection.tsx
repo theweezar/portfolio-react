@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
-import calendarIcon from "../../assets/icons/calendar.svg";
-import locationIcon from "../../assets/icons/location.svg";
-import linkIcon from "../../assets/icons/link.svg";
+import calendarIcon from "../../../../assets/icons/calendar.svg";
+import locationIcon from "../../../../assets/icons/location.svg";
+import linkIcon from "../../../../assets/icons/link.svg";
 import SectionTitle from "./SectionTitle";
 import Divider from "./Divider";
 

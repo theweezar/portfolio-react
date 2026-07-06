@@ -1,6 +1,5 @@
 import { forwardRef } from "react";
-import type { ResumeData } from "../../types/resume";
-import type { SectionId } from "./sectionConstants";
+import type { ResumeData, SectionId } from "../../../../types/resume";
 import PersonalSection from "./PersonalSection";
 import ProfileSection from "./ProfileSection";
 import SkillsSection from "./SkillsSection";

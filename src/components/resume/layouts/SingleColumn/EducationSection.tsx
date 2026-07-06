@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
-import calendarIcon from "../../assets/icons/calendar.svg";
-import type { EducationData } from "../../types/resume";
+import calendarIcon from "../../../../assets/icons/calendar.svg";
+import type { EducationData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 
 interface Props {

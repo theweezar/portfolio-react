@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import type { AchievementsData } from "../../types/resume";
+import type { AchievementsData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 import Divider from "./Divider";
 
