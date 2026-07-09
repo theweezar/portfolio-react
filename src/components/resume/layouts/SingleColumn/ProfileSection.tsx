@@ -11,7 +11,7 @@ const ProfileSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
     <section ref={ref} className="mb-8" id="profile">
       <SectionTitle>Profile</SectionTitle>
       <div className="font-inter">
-        <ul className="mt-[10px] pl-[18px] text-cv-text">
+        <ul className="mt-[10px] pl-[18px] text-cv-text list-disc">
           {data.items.map((item, idx) => (
             <li key={idx}>
               <p className="mt-0 mb-1 text-sm" dangerouslySetInnerHTML={{ __html: item }} />

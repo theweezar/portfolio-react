@@ -8,7 +8,7 @@ export default function SingleColumnLayout({ data, config, hasBorder }: ResumeLa
   const { getRef, pages } = usePagination(config, data);
 
   return (
-    <div className="flex justify-center py-6 print:py-0">
+    <div className="flex justify-center print:py-0">
       <MeasureContainer data={data} page={config.page} sectionOrder={config.sectionOrder} getRef={getRef} />
       <div>
         {pages.map((page, pageIdx) => (

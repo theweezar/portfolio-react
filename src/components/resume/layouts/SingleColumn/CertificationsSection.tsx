@@ -14,7 +14,7 @@ const CertificationsSection = forwardRef<HTMLElement, Props>(({ data }, ref) => 
         {data.items.map((item, idx) => (
           <div key={idx} className="max-w-[50%] flex-[0_0_50%]">
             <div className="font-inter">
-              <div className="mb-1 text-base font-bold text-ink">
+              <div className="mb-1 text-base font-bold text-ink leading-[18px]">
                 <a href={item.url} target="_blank" rel="noreferrer" className="text-ink no-underline">
                   {item.name}
                 </a>

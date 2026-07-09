@@ -19,7 +19,7 @@ const PersonalSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
             }`}
           >
             <i className={`icon ${contact.icon} mr-[3px] translate-y-[2px] text-sm text-accent`} />
-            <span>
+            <span className="translate-y-[1px]">
               {contact.href ? (
                 <a
                   href={contact.href}
@@ -45,7 +45,7 @@ const PersonalSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
             }`}
           >
             <i className={`icon ${item.icon} mr-[3px] translate-y-[2px] text-sm text-accent`} />
-            <span>{item.text}</span>
+            <span className="translate-y-[1px]">{item.text}</span>
           </div>
         ))}
       </div>

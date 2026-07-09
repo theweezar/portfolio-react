@@ -1,9 +1,11 @@
 import { forwardRef } from "react";
-import calendarIcon from "../../../../assets/icons/calendar.svg";
-import locationIcon from "../../../../assets/icons/location.svg";
-import linkIcon from "../../../../assets/icons/link.svg";
 import SectionTitle from "./SectionTitle";
 import Divider from "./Divider";
+import {
+  CalendarIcon,
+  LinkIcon,
+  LocationIcon
+} from "../../../icon";
 
 export interface ExperienceLikeItem {
   role: string;
@@ -34,30 +36,30 @@ const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, it
         return (
           <div key={idx}>
             <div className={item.noBreak ? "no-break" : undefined}>
-              <div className="mb-1 font-rubik text-lg font-medium text-ink">{item.role}</div>
+              <div className="mb-1 font-rubik text-lg font-medium text-ink leading-[24px]">{item.role}</div>
               {item.company && (
                 <div className="mb-1 font-inter text-base font-bold text-accent">{item.company}</div>
               )}
               <div className="mb-1 flex flex-row font-inter">
                 <div className="mr-[15px] flex items-center text-sm font-bold text-cv-text">
                   <span className="mr-1 translate-y-px">
-                    <img src={calendarIcon} alt="" />
+                    <CalendarIcon width={14} height={14} />
                   </span>
-                  <span>{item.time}</span>
+                  <span className="translate-y-[1px]">{item.time}</span>
                 </div>
                 <div className="flex items-center text-sm font-bold text-cv-text">
                   <span className="mr-1 translate-y-px">
-                    <img src={locationIcon} alt="" />
+                    <LocationIcon width={14} height={14} />
                   </span>
-                  <span>{item.location}</span>
+                  <span className="translate-y-[1px]">{item.location}</span>
                 </div>
               </div>
               {item.url && (
-                <div className="mb-1 font-inter text-sm text-cv-text">
-                  <span className="translate-y-px">
-                    <img src={linkIcon} alt="" />
+                <div className="mb-1 font-inter text-sm text-cv-text flex items-center">
+                  <span className="translate-y-px mr-1">
+                    <LinkIcon width={14} height={14} />
                   </span>
-                  <span>
+                  <span className="translate-y-[1px]">
                     <a href={item.url} target="_blank" rel="noreferrer" className="text-cv-text no-underline">
                       {item.url}
                     </a>
@@ -66,7 +68,7 @@ const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, it
               )}
               <div className="font-inter text-sm">
                 {item.listTitle && <div className="mb-1 text-cv-text">{item.listTitle}</div>}
-                <ul className="m-0 pl-[18px]">
+                <ul className="m-0 pl-[18px] list-disc">
                   {item.bullets.map((bullet, bulletIdx) => (
                     <li key={bulletIdx}>
                       <p className="m-0 mb-1 text-cv-text" dangerouslySetInnerHTML={{ __html: bullet }} />
