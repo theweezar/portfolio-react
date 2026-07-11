@@ -1,19 +1,21 @@
-export interface ContactItem {
-  icon: string;
-  text: string;
-  href?: string;
-  newTab?: boolean;
-}
+export type MetaFieldName =
+  | "email"
+  | "phone"
+  | "birthdate"
+  | "address"
+  | "linkedin"
+  | "facebook"
+  | "twitter"
+  | "instagram";
 
 export interface MetaItem {
-  icon: string;
-  text: string;
+  name: MetaFieldName;
+  value: string;
 }
 
 export interface PersonalData {
   name: string;
   position: string;
-  contacts: ContactItem[];
   meta: MetaItem[];
 }
 
@@ -35,7 +37,6 @@ export interface ExperienceItem {
   company: string;
   time: string;
   location: string;
-  noBreak?: boolean;
   bullets: string[];
 }
 
@@ -78,7 +79,6 @@ export interface ProjectItem {
   location: string;
   url?: string;
   listTitle?: string;
-  noBreak?: boolean;
   bullets: string[];
 }
 
@@ -99,20 +99,3 @@ export interface ResumeData {
 }
 
 export type SectionId = keyof ResumeData;
-
-export interface PageConfig {
-  maxWidth: number;
-  maxHeight: number;
-  paddingTop: number;
-  paddingBottom: number;
-}
-
-export interface ResumeConfig {
-  page: PageConfig;
-  dividerHeight: number;
-  sectionOrder: SectionId[];
-}
-
-export interface ResumeFile extends ResumeData {
-  config: ResumeConfig;
-}

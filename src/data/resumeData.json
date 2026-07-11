@@ -1,53 +1,27 @@
-﻿{
-  "config": {
-    "page": {
-      "maxWidth": 940,
-      "maxHeight": 1330,
-      "paddingTop": 60,
-      "paddingBottom": 60
-    },
-    "dividerHeight": 26,
-    "sectionOrder": [
-      "personal",
-      "profile",
-      "techSkills",
-      "experience",
-      "achievements",
-      "softSkills",
-      "education",
-      "certifications",
-      "projects"
-    ]
-  },
+{
   "personal": {
     "name": "HOANG PHAN MINH DUC",
     "position": "Full-Stack / Backend Developer | PHP, TypeScript, JavaScript, Node.js, SFCC",
-    "contacts": [
-      {
-        "icon": "resume-icon-42-free-call-phone",
-        "text": "(+84) 935 723 714",
-        "href": "tel:+84935723714"
-      },
-      {
-        "icon": "resume-icon-email-01",
-        "text": "hpmduc3010@gmail.com",
-        "href": "mailto:hpmduc3010@gmail.com"
-      },
-      {
-        "icon": "resume-icon-17-link",
-        "text": "https://linkedin.com/in/duc-hoang-922172235/",
-        "href": "https://linkedin.com/in/duc-hoang-922172235/",
-        "newTab": true
-      }
-    ],
     "meta": [
       {
-        "icon": "resume-icon-40-free-calendar",
-        "text": "30/10/1999"
+        "name": "phone",
+        "value": "(+84) 935 723 714"
       },
       {
-        "icon": "resume-icon-location",
-        "text": "Gia Dinh Ward, Ho Chi Minh, Vietnam"
+        "name": "email",
+        "value": "hpmduc3010@gmail.com"
+      },
+      {
+        "name": "linkedin",
+        "value": "https://linkedin.com/in/duc-hoang-922172235/"
+      },
+      {
+        "name": "birthdate",
+        "value": "30/10/1999"
+      },
+      {
+        "name": "address",
+        "value": "Gia Dinh Ward, Ho Chi Minh, Vietnam"
       }
     ]
   },
@@ -88,7 +62,6 @@
         "company": "5DLA",
         "time": "09/2025 - Present",
         "location": "Ho Chi Minh City, Vietnam",
-        "noBreak": true,
         "bullets": [
           "<strong>Tech stacks: Shopify Liquid, JavaScript, Node.js, Webpack, jQuery, Bootstrap, GitHub Action.</strong>",
           "Developed a Shopify e-commerce theme, supporting both B2C and B2B sales models, leveraging AI tools to accelerate development.",
@@ -103,7 +76,6 @@
         "company": "Globee Software & E-Commerce",
         "time": "06/2024 - 08/2025",
         "location": "Ho Chi Minh City, Vietnam",
-        "noBreak": true,
         "bullets": [
           "<strong>Tech stacks: TypeScript, JavaScript, Node.js, Webpack, jQuery, Bootstrap, SFCC, Jenkins, GitHub Action.</strong>",
           "Delivered technical solutions for new functionalities, integrations, and bug fixes in Enhancement projects, while analyzing requirements to evaluate technical and business impacts.",
@@ -124,7 +96,6 @@
         "company": "Globee Software & E-Commerce",
         "time": "02/2023 - 06/2024",
         "location": "Ho Chi Minh City, Vietnam",
-        "noBreak": true,
         "bullets": [
           "<strong>Tech stacks: TypeScript, JavaScript, Node.js, Webpack, jQuery, Bootstrap, SFCC, Jenkins.</strong>",
           "Provided technical solutions and contributed to development in the Revamp projects.",
@@ -139,7 +110,6 @@
         "company": "Globee Software & E-Commerce",
         "time": "08/2021 - 02/2023",
         "location": "Ho Chi Minh City, Vietnam",
-        "noBreak": true,
         "bullets": [
           "<strong>Tech stacks: JavaScript, Node.js, Webpack, jQuery, Bootstrap, SFCC, PHP, WordPress.</strong>",
           "Worked as a main developer to develop E-Commerce sites across the APAC region.",
@@ -159,7 +129,6 @@
         "company": "TECPRO Services Startup",
         "time": "08/2022 - 02/2023",
         "location": "Ho Chi Minh City, Vietnam",
-        "noBreak": true,
         "bullets": [
           "<strong>Tech stacks: JavaScript, Node.js, Webpack, jQuery, Bootstrap, PHP, Laravel, MySQL.</strong>",
           "Utilized Laravel to develop an Education website, MySQL for data management, and C-Panel to manage and deploy the website to shared hosting.",
@@ -171,7 +140,6 @@
         "company": "Globee Software & E-Commerce",
         "time": "04/2021 - 07/2021",
         "location": "Ho Chi Minh City, Vietnam",
-        "noBreak": true,
         "bullets": [
           "<strong>Tech stacks: JavaScript, Node.js, Webpack, jQuery, Bootstrap, SFCC.</strong>",
           "Learned about the development process, Salesforce Commerce Cloud, and the E-commerce business logic.",
@@ -259,7 +227,6 @@
         "location": "Ho Chi Minh City, Vietnam",
         "url": "https://5dla.com/",
         "listTitle": "Summary",
-        "noBreak": true,
         "bullets": [
           "Partnered with a Hong Kong client to set up and develop a Shopify site, 5DLA - an e-commerce website distributing Denmark's FUSION sportswear brand across 7 APAC markets (HK, MY, AU, PH, SG, TH, VN).",
           "Built features to support both B2C and B2B storefront capabilities, enabling direct consumer sales and business customer ordering."
@@ -270,7 +237,6 @@
         "time": "04/2021 - 08/2025",
         "location": "Ho Chi Minh City, Vietnam",
         "listTitle": "Summary",
-        "noBreak": true,
         "bullets": [
           "Developed, maintained, and operated 23 e-commerce websites across the APAC region for global luggage and travel accessories brands, including Samsonite, American Tourister, and Lipault.",
           "Managed storefront and customer data, including product catalogs, pricing, promotions, and CRM integrations, to ensure seamless customer journeys across browsing, checkout, and post-purchase experiences."
@@ -282,7 +248,6 @@
         "location": "Ho Chi Minh City, Vietnam",
         "url": "https://kerryconsulting.com/",
         "listTitle": "Summary",
-        "noBreak": true,
         "bullets": [
           "Revamped the website theme, improving layout, responsiveness, and overall user experience.",
           "Enhanced an existing WordPress plugin by implementing a new filtering feature to improve content discoverability.",
@@ -295,7 +260,6 @@
         "location": "Ho Chi Minh City, Vietnam",
         "url": "https://welcome.dienquang.com",
         "listTitle": "Summary",
-        "noBreak": true,
         "bullets": [
           "Utilized HTML, CSS, JavaScript, and jQuery to develop the landing page UI.",
           "Utilized PHP and MySQL to develop a CRUD application to manage the landing page content."

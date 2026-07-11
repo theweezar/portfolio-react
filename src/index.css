@@ -2,22 +2,13 @@
 @import "./styles/resumeicon.css";
 
 @theme {
-  --color-ink: #19273c;
-  --color-accent: #c4881c;
-  --color-cv-text: #3e3e3e;
   --color-cv-border: #ccc;
   --color-paper: #ffffff;
   --color-canvas: #f3f3f3;
-  --font-rubik: "Rubik", sans-serif;
-  --font-inter: "Inter", sans-serif;
 }
 
 body {
   margin: 0;
   padding: 0;
   background: var(--color-canvas);
-}
-
-li::marker {
-  color: var(--color-cv-text);
 }

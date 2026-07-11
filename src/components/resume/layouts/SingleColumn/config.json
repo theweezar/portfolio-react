@@ -1,0 +1,20 @@
+{
+  "page": {
+    "maxWidth": 940,
+    "maxHeight": 1330,
+    "padding": 60,
+    "sectionPadding": 32
+  },
+  "itemDividerHeight": 26,
+  "sections": [
+    { "name": "personal", "noBreak": false, "active": true },
+    { "name": "profile", "noBreak": false, "active": true },
+    { "name": "techSkills", "noBreak": false, "active": true },
+    { "name": "experience", "noBreak": true, "active": true },
+    { "name": "achievements", "noBreak": false, "active": true },
+    { "name": "softSkills", "noBreak": false, "active": true },
+    { "name": "education", "noBreak": false, "active": true },
+    { "name": "certifications", "noBreak": false, "active": true },
+    { "name": "projects", "noBreak": true, "active": true }
+  ]
+}

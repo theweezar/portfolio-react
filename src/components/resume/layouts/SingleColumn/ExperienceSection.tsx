@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { useTemplateTheme } from "../../../../context/useTemplateTheme";
 import SectionTitle from "./SectionTitle";
 import Divider from "./Divider";
 import {
@@ -14,7 +15,6 @@ export interface ExperienceLikeItem {
   location: string;
   url?: string;
   listTitle?: string;
-  noBreak?: boolean;
   bullets: string[];
 }
 
@@ -26,28 +26,42 @@ interface Props {
 }
 
 const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, itemIndices }, ref) => {
+  const { theme } = useTemplateTheme();
   const indices = itemIndices ?? items.map((_, idx) => idx);
 
   return (
-    <section ref={ref} className="mb-8" id={id}>
+    <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id={id}>
       <SectionTitle>{title}</SectionTitle>
       {indices.map((idx, pos) => {
         const item = items[idx];
         return (
           <div key={idx}>
-            <div className={item.noBreak ? "no-break" : undefined}>
-              <div className="mb-1 font-rubik text-lg font-medium text-ink leading-[24px]">{item.role}</div>
+            <div className="no-break">
+              <div
+                className="mb-1 font-medium"
+                style={{ color: theme.primaryColor, fontFamily: theme.primaryFontFamily, fontSize: theme.fontSizes.secondary }}
+              >
+                {item.role}
+              </div>
               {item.company && (
-                <div className="mb-1 font-inter text-base font-bold text-accent">{item.company}</div>
+                <div
+                  className="mb-1 font-bold"
+                  style={{ color: theme.secondaryColor, fontFamily: theme.primaryFontFamily, fontSize: theme.fontSizes.secondary }}
+                >
+                  {item.company}
+                </div>
               )}
-              <div className="mb-1 flex flex-row font-inter">
-                <div className="mr-[15px] flex items-center text-sm font-bold text-cv-text">
+              <div
+                className="mb-1 flex flex-row"
+                style={{ fontFamily: theme.secondaryFontFamily, fontSize: theme.fontSizes.tertiary }}
+              >
+                <div className="mr-[15px] flex items-center font-bold" style={{ color: theme.textColor }}>
                   <span className="mr-1 translate-y-px">
                     <CalendarIcon width={14} height={14} />
                   </span>
                   <span className="translate-y-[1px]">{item.time}</span>
                 </div>
-                <div className="flex items-center text-sm font-bold text-cv-text">
+                <div className="flex items-center font-bold" style={{ color: theme.textColor }}>
                   <span className="mr-1 translate-y-px">
                     <LocationIcon width={14} height={14} />
                   </span>
@@ -55,23 +69,40 @@ const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, it
                 </div>
               </div>
               {item.url && (
-                <div className="mb-1 font-inter text-sm text-cv-text flex items-center">
+                <div
+                  className="mb-1 flex items-center"
+                  style={{ color: theme.textColor, fontFamily: theme.secondaryFontFamily, fontSize: theme.fontSizes.tertiary }}
+                >
                   <span className="translate-y-px mr-1">
                     <LinkIcon width={14} height={14} />
                   </span>
                   <span className="translate-y-[1px]">
-                    <a href={item.url} target="_blank" rel="noreferrer" className="text-cv-text no-underline">
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="no-underline"
+                      style={{ color: theme.textColor }}
+                    >
                       {item.url}
                     </a>
                   </span>
                 </div>
               )}
-              <div className="font-inter text-sm">
-                {item.listTitle && <div className="mb-1 text-cv-text">{item.listTitle}</div>}
-                <ul className="m-0 pl-[18px] list-disc">
+              <div style={{ fontFamily: theme.secondaryFontFamily, fontSize: theme.fontSizes.tertiary }}>
+                {item.listTitle && (
+                  <div className="mb-1" style={{ color: theme.textColor }}>
+                    {item.listTitle}
+                  </div>
+                )}
+                <ul className="m-0 list-disc pl-[18px]" style={{ color: theme.textColor }}>
                   {item.bullets.map((bullet, bulletIdx) => (
                     <li key={bulletIdx}>
-                      <p className="m-0 mb-1 text-cv-text" dangerouslySetInnerHTML={{ __html: bullet }} />
+                      <p
+                        className="m-0 mb-1"
+                        style={{ color: theme.textColor }}
+                        dangerouslySetInnerHTML={{ __html: bullet }}
+                      />
                     </li>
                   ))}
                 </ul>

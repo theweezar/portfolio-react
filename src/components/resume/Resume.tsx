@@ -1,11 +1,11 @@
 import { useState } from "react";
 import resumeData from "../../data/resumeData.json";
-import type { ResumeFile } from "../../types/resume";
+import type { ResumeData } from "../../types/resume";
 import { RESUME_LAYOUTS, type LayoutKey } from "./layouts/registry";
 import LayoutSwitcher from "./LayoutSwitcher";
 import PrintControls from "./PrintControls";
 
-const { config, ...data } = resumeData as unknown as ResumeFile;
+const data = resumeData as unknown as ResumeData;
 
 export default function Resume() {
   const [layoutKey, setLayoutKey] = useState<LayoutKey>("singleColumn");
@@ -15,7 +15,7 @@ export default function Resume() {
 
   return (
     <>
-      <ActiveLayout data={data} config={config} hasBorder={hasBorder} />
+      <ActiveLayout data={data} hasBorder={hasBorder} />
       <PrintControls hasBorder={hasBorder} onToggleBorder={() => setHasBorder((v) => !v)} />
       <LayoutSwitcher value={layoutKey} onChange={setLayoutKey} />
     </>

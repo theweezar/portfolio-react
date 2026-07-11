@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { useTemplateTheme } from "../../../../context/useTemplateTheme";
 import type { AchievementsData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 import Divider from "./Divider";
@@ -8,8 +9,10 @@ interface Props {
 }
 
 const AchievementsSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
+  const { theme } = useTemplateTheme();
+
   return (
-    <section ref={ref} className="mb-8" id="achievements">
+    <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id="achievements">
       <SectionTitle>Achievements</SectionTitle>
       <div className="flex flex-row flex-wrap">
         {data.columns.map((column, colIdx) => (
@@ -18,11 +21,28 @@ const AchievementsSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
               <div key={idx}>
                 <div className="flex">
                   <div className="flex-[0_0_45px] max-w-[45px]">
-                    <i className="icon resume-icon-139-free-diamond-01 text-[30px] text-accent" />
+                    <i
+                      className="icon resume-icon-139-free-diamond-01 text-[30px]"
+                      style={{ color: theme.secondaryColor }}
+                    />
                   </div>
-                  <div className="font-inter">
-                    <p className="m-0 mb-1.5 text-base font-bold text-ink">{item.label}</p>
-                    <p className="m-0 min-h-[55px] text-sm font-medium text-cv-text">{item.desc}</p>
+                  <div style={{ fontFamily: theme.secondaryFontFamily }}>
+                    <p
+                      className="m-0 mb-1.5 font-bold"
+                      style={{
+                        color: theme.secondaryColor,
+                        fontFamily: theme.primaryFontFamily,
+                        fontSize: theme.fontSizes.secondary,
+                      }}
+                    >
+                      {item.label}
+                    </p>
+                    <p
+                      className="m-0 min-h-[55px] font-medium"
+                      style={{ color: theme.textColor, fontSize: theme.fontSizes.tertiary }}
+                    >
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
                 {idx !== column.length - 1 && <Divider className="my-4" />}

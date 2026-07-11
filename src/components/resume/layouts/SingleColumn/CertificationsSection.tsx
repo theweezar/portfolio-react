@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { useTemplateTheme } from "../../../../context/useTemplateTheme";
 import type { CertificationsData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 
@@ -7,19 +8,32 @@ interface Props {
 }
 
 const CertificationsSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
+  const { theme } = useTemplateTheme();
+
   return (
-    <section ref={ref} className="mb-8" id="certifications">
+    <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id="certifications">
       <SectionTitle>Certifications</SectionTitle>
       <div className="flex flex-row flex-wrap">
         {data.items.map((item, idx) => (
           <div key={idx} className="max-w-[50%] flex-[0_0_50%]">
-            <div className="font-inter">
-              <div className="mb-1 text-base font-bold text-ink leading-[18px]">
-                <a href={item.url} target="_blank" rel="noreferrer" className="text-ink no-underline">
+            <div>
+              <div
+                className="mb-1 font-bold"
+                style={{ color: theme.secondaryColor, fontFamily: theme.primaryFontFamily, fontSize: theme.fontSizes.secondary }}
+              >
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="no-underline"
+                  style={{ color: theme.secondaryColor }}
+                >
                   {item.name}
                 </a>
               </div>
-              <div className="text-sm text-cv-text">{item.company}</div>
+              <div style={{ color: theme.textColor, fontFamily: theme.secondaryFontFamily, fontSize: theme.fontSizes.tertiary }}>
+                {item.company}
+              </div>
             </div>
           </div>
         ))}

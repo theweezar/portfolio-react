@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { useTemplateTheme } from "../../../../context/useTemplateTheme";
 import type { ProfileData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 
@@ -7,14 +8,20 @@ interface Props {
 }
 
 const ProfileSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
+  const { theme } = useTemplateTheme();
+
   return (
-    <section ref={ref} className="mb-8" id="profile">
+    <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id="profile">
       <SectionTitle>Profile</SectionTitle>
-      <div className="font-inter">
-        <ul className="mt-[10px] pl-[18px] text-cv-text list-disc">
+      <div style={{ fontFamily: theme.secondaryFontFamily }}>
+        <ul className="mt-[10px] list-disc pl-[18px]" style={{ color: theme.textColor }}>
           {data.items.map((item, idx) => (
             <li key={idx}>
-              <p className="mt-0 mb-1 text-sm" dangerouslySetInnerHTML={{ __html: item }} />
+              <p
+                className="mt-0 mb-1"
+                style={{ fontSize: theme.fontSizes.tertiary }}
+                dangerouslySetInnerHTML={{ __html: item }}
+              />
             </li>
           ))}
         </ul>

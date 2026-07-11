@@ -1,19 +1,20 @@
-import type { PageConfig, ResumeData, SectionId } from "../../../../types/resume";
+import type { ResumeData, SectionId } from "../../../../types/resume";
 import ResumeSection from "./ResumeSections";
 
 interface Props {
   data: ResumeData;
-  page: PageConfig;
+  maxWidth: number;
+  padding: number;
   sectionOrder: SectionId[];
   getRef: (sectionId: SectionId) => (el: HTMLElement | null) => void;
 }
 
-export default function MeasureContainer({ data, page, sectionOrder, getRef }: Props) {
+export default function MeasureContainer({ data, maxWidth, padding, sectionOrder, getRef }: Props) {
   return (
     <div
       aria-hidden
       className="pointer-events-none invisible absolute left-0 top-0 -z-10 box-border"
-      style={{ width: page.maxWidth, padding: `${page.paddingTop}px ${page.paddingBottom}px` }}
+      style={{ width: maxWidth, padding }}
     >
       {sectionOrder.map((sectionId) => (
         <ResumeSection key={sectionId} ref={getRef(sectionId)} sectionId={sectionId} data={data} />

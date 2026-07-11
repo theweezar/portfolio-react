@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import type { ResumeConfig, ResumeData, SectionId } from "../types/resume";
-import { getNoBreakItems } from "../utils/resumeSections";
+import type { SectionConfigEntry } from "../components/resume/layouts/layoutConfig";
+import type { ResumeData, SectionId } from "../types/resume";
 
 export interface PageBlock {
   sectionId: SectionId;
@@ -8,6 +8,13 @@ export interface PageBlock {
 }
 
 export type PagePlan = PageBlock[];
+
+export interface PaginationConfig {
+  maxHeight: number;
+  padding: number;
+  itemDividerHeight: number;
+  sections: SectionConfigEntry[];
+}
 
 function calcHeight(el: Element | null): number {
   if (!el) return 0;
@@ -17,10 +24,12 @@ function calcHeight(el: Element | null): number {
   return (el as HTMLElement).offsetHeight + marginTop + marginBottom;
 }
 
-export function usePagination(config: ResumeConfig, data: ResumeData) {
+export function usePagination(config: PaginationConfig, data: ResumeData) {
   const measureRefs = useRef<Map<SectionId, HTMLElement | null>>(new Map());
   const refCallbacks = useRef<Map<SectionId, (el: HTMLElement | null) => void>>(new Map());
-  const [pages, setPages] = useState<PagePlan[]>(() => [config.sectionOrder.map((sectionId) => ({ sectionId }))]);
+  const [pages, setPages] = useState<PagePlan[]>(() => [
+    config.sections.filter((section) => section.active).map((section) => ({ sectionId: section.name })),
+  ]);
 
   function getRef(sectionId: SectionId) {
     let fn = refCallbacks.current.get(sectionId);
@@ -32,20 +41,20 @@ export function usePagination(config: ResumeConfig, data: ResumeData) {
   }
 
   useLayoutEffect(() => {
-    const { page, dividerHeight, sectionOrder } = config;
-    const usableHeight = page.maxHeight - page.paddingTop - page.paddingBottom - 20;
+    const { maxHeight, padding, itemDividerHeight } = config;
+    const usableHeight = maxHeight - padding * 2 - 20;
+    const activeSections = config.sections.filter((section) => section.active);
 
     const plan: PagePlan[] = [];
     let currentPage: PageBlock[] = [];
     let currentHeight = 0;
 
-    for (const sectionId of sectionOrder) {
+    for (const section of activeSections) {
+      const sectionId = section.name;
       const el = measureRefs.current.get(sectionId);
       if (!el) continue;
 
-      const noBreakItems = getNoBreakItems(data[sectionId]);
-
-      if (!noBreakItems) {
+      if (!section.noBreak) {
         const height = calcHeight(el);
         if (currentHeight > 0 && currentHeight + height > usableHeight) {
           plan.push(currentPage);
@@ -61,7 +70,7 @@ export function usePagination(config: ResumeConfig, data: ResumeData) {
       let chunk: number[] = [];
 
       itemEls.forEach((itemEl, idx) => {
-        const withDivider = calcHeight(itemEl) + dividerHeight;
+        const withDivider = calcHeight(itemEl) + itemDividerHeight;
         if (currentHeight > 0 && currentHeight + withDivider > usableHeight) {
           if (chunk.length) currentPage.push({ sectionId, itemIndices: chunk });
           plan.push(currentPage);
