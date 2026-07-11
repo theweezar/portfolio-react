@@ -12,10 +12,10 @@ export default function SectionTitle({ children }: Props) {
     <div
       className="section-title mb-4 border-b-[3px] pb-1 font-medium uppercase"
       style={{
-        color: theme.primaryColor,
-        borderColor: theme.primaryColor,
-        fontFamily: theme.primaryFontFamily,
-        fontSize: theme.fontSizes.primary,
+        color: theme.color.primary,
+        borderColor: theme.color.primary,
+        fontFamily: theme.fontFamily.primary,
+        fontSize: theme.fontSize.primary, lineHeight: theme.lineHeight,
       }}
     >
       {children}

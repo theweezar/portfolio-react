@@ -39,29 +39,29 @@ const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, it
             <div className="no-break">
               <div
                 className="mb-1 font-medium"
-                style={{ color: theme.primaryColor, fontFamily: theme.primaryFontFamily, fontSize: theme.fontSizes.secondary }}
+                style={{ color: theme.color.primary, fontFamily: theme.fontFamily.primary, fontSize: theme.fontSize.secondary, lineHeight: theme.lineHeight, }}
               >
                 {item.role}
               </div>
               {item.company && (
                 <div
                   className="mb-1 font-bold"
-                  style={{ color: theme.secondaryColor, fontFamily: theme.primaryFontFamily, fontSize: theme.fontSizes.secondary }}
+                  style={{ color: theme.color.secondary, fontFamily: theme.fontFamily.primary, fontSize: theme.fontSize.secondary, lineHeight: theme.lineHeight, }}
                 >
                   {item.company}
                 </div>
               )}
               <div
                 className="mb-1 flex flex-row"
-                style={{ fontFamily: theme.secondaryFontFamily, fontSize: theme.fontSizes.tertiary }}
+                style={{ fontFamily: theme.fontFamily.secondary, fontSize: theme.fontSize.tertiary, lineHeight: theme.lineHeight, }}
               >
-                <div className="mr-[15px] flex items-center font-bold" style={{ color: theme.textColor }}>
+                <div className="mr-[15px] flex items-center font-bold" style={{ color: theme.color.text }}>
                   <span className="mr-1 translate-y-px">
                     <CalendarIcon width={14} height={14} />
                   </span>
                   <span className="translate-y-[1px]">{item.time}</span>
                 </div>
-                <div className="flex items-center font-bold" style={{ color: theme.textColor }}>
+                <div className="flex items-center font-bold" style={{ color: theme.color.text }}>
                   <span className="mr-1 translate-y-px">
                     <LocationIcon width={14} height={14} />
                   </span>
@@ -71,7 +71,7 @@ const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, it
               {item.url && (
                 <div
                   className="mb-1 flex items-center"
-                  style={{ color: theme.textColor, fontFamily: theme.secondaryFontFamily, fontSize: theme.fontSizes.tertiary }}
+                  style={{ color: theme.color.text, fontFamily: theme.fontFamily.secondary, fontSize: theme.fontSize.tertiary, lineHeight: theme.lineHeight, }}
                 >
                   <span className="translate-y-px mr-1">
                     <LinkIcon width={14} height={14} />
@@ -82,25 +82,25 @@ const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, it
                       target="_blank"
                       rel="noreferrer"
                       className="no-underline"
-                      style={{ color: theme.textColor }}
+                      style={{ color: theme.color.text }}
                     >
                       {item.url}
                     </a>
                   </span>
                 </div>
               )}
-              <div style={{ fontFamily: theme.secondaryFontFamily, fontSize: theme.fontSizes.tertiary }}>
+              <div style={{ fontFamily: theme.fontFamily.secondary, fontSize: theme.fontSize.tertiary, lineHeight: theme.lineHeight, }}>
                 {item.listTitle && (
-                  <div className="mb-1" style={{ color: theme.textColor }}>
+                  <div className="mb-1" style={{ color: theme.color.text }}>
                     {item.listTitle}
                   </div>
                 )}
-                <ul className="m-0 list-disc pl-[18px]" style={{ color: theme.textColor }}>
+                <ul className="m-0 list-disc pl-[18px]" style={{ color: theme.color.text }}>
                   {item.bullets.map((bullet, bulletIdx) => (
                     <li key={bulletIdx}>
                       <p
                         className="m-0 mb-1"
-                        style={{ color: theme.textColor }}
+                        style={{ color: theme.color.text }}
                         dangerouslySetInnerHTML={{ __html: bullet }}
                       />
                     </li>

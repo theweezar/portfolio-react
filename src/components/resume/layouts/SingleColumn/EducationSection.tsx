@@ -19,24 +19,24 @@ const EducationSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
           <div key={idx}>
             <div
               className="mb-1 font-bold"
-              style={{ color: theme.secondaryColor, fontFamily: theme.primaryFontFamily, fontSize: theme.fontSizes.secondary }}
+              style={{ color: theme.color.secondary, fontFamily: theme.fontFamily.primary, fontSize: theme.fontSize.secondary, lineHeight: theme.lineHeight, }}
             >
               {item.major}
             </div>
             <div
               className="mb-1 font-bold"
-              style={{ color: theme.secondaryColor, fontFamily: theme.primaryFontFamily, fontSize: theme.fontSizes.secondary }}
+              style={{ color: theme.color.secondary, fontFamily: theme.fontFamily.primary, fontSize: theme.fontSize.secondary, lineHeight: theme.lineHeight, }}
             >
               {item.school}
             </div>
             <div
               className="flex items-center font-bold"
-              style={{ color: theme.textColor, fontSize: theme.fontSizes.tertiary }}
+              style={{ color: theme.color.text, fontSize: theme.fontSize.tertiary, lineHeight: theme.lineHeight, }}
             >
               <span className="mr-1 translate-y-px">
                 <CalendarIcon width={14} height={14} />
               </span>
-              <span className="translate-y-[2px]" style={{ fontFamily: theme.secondaryFontFamily }}>
+              <span className="translate-y-[2px]" style={{ fontFamily: theme.fontFamily.secondary }}>
                 {item.date}
               </span>
             </div>

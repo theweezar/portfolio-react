@@ -40,21 +40,21 @@ const PersonalSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
     <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id="personal">
       <h1
         className="mt-0 mb-1 text-[3rem] font-medium"
-        style={{ color: theme.primaryColor, fontFamily: theme.primaryFontFamily }}
+        style={{ color: theme.color.primary, fontFamily: theme.fontFamily.primary }}
       >
         {data.name}
       </h1>
       <h2
         className="mt-0 mb-2 font-medium"
         style={{
-          color: theme.secondaryColor,
-          fontFamily: theme.primaryFontFamily,
-          fontSize: theme.fontSizes.secondary,
+          color: theme.color.secondary,
+          fontFamily: theme.fontFamily.primary,
+          fontSize: theme.fontSize.secondary, lineHeight: theme.lineHeight,
         }}
       >
         {data.position}
       </h2>
-      <div className="flex flex-row flex-wrap" style={{ fontFamily: theme.secondaryFontFamily }}>
+      <div className="flex flex-row flex-wrap" style={{ fontFamily: theme.fontFamily.secondary }}>
         {data.meta
           .filter((item) => item.value)
           .map((item, idx) => {
@@ -64,12 +64,12 @@ const PersonalSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
               <div
                 key={idx}
                 className="mr-4 flex items-center font-bold"
-                style={{ fontSize: theme.fontSizes.tertiary, color: theme.textColor }}
+                style={{ fontSize: theme.fontSize.tertiary, lineHeight: theme.lineHeight, color: theme.color.text }}
               >
-                <span className="mr-[3px] translate-y-[2px]">{renderMetaIcon(item.name, theme.secondaryColor)}</span>
+                <span className="mr-[3px] translate-y-[2px]">{renderMetaIcon(item.name, theme.color.secondary)}</span>
                 <span className="translate-y-[1px]">
                   {href ? (
-                    <a href={href} className="no-underline" style={{ color: theme.textColor }}>
+                    <a href={href} className="no-underline" style={{ color: theme.color.text }}>
                       {item.value}
                     </a>
                   ) : (

@@ -19,19 +19,19 @@ const CertificationsSection = forwardRef<HTMLElement, Props>(({ data }, ref) => 
             <div>
               <div
                 className="mb-1 font-bold"
-                style={{ color: theme.secondaryColor, fontFamily: theme.primaryFontFamily, fontSize: theme.fontSizes.secondary }}
+                style={{ color: theme.color.secondary, fontFamily: theme.fontFamily.primary, fontSize: theme.fontSize.secondary, lineHeight: theme.lineHeight, }}
               >
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noreferrer"
                   className="no-underline"
-                  style={{ color: theme.secondaryColor }}
+                  style={{ color: theme.color.secondary }}
                 >
                   {item.name}
                 </a>
               </div>
-              <div style={{ color: theme.textColor, fontFamily: theme.secondaryFontFamily, fontSize: theme.fontSizes.tertiary }}>
+              <div style={{ color: theme.color.text, fontFamily: theme.fontFamily.secondary, fontSize: theme.fontSize.tertiary, lineHeight: theme.lineHeight, }}>
                 {item.company}
               </div>
             </div>
