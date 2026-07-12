@@ -23,7 +23,7 @@ const SkillsSection = forwardRef<HTMLElement, Props>(({ id, title, data }, ref) 
               <div>
                 <p
                   className="m-0 mb-1.5 font-bold"
-                  style={{ color: theme.color.secondary, fontFamily: theme.fontFamily.primary, fontSize: theme.fontSize.secondary, lineHeight: theme.lineHeight, }}
+                  style={{ color: theme.color.secondary, fontFamily: theme.fontFamily.primary, fontSize: theme.fontSize.secondary * 0.88, lineHeight: theme.lineHeight, }}
                 >
                   {item.label}
                 </p>

@@ -30,16 +30,20 @@ const AchievementsSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
                     <p
                       className="m-0 mb-1.5 font-bold"
                       style={{
-                        color: theme.color.secondary,
-                        fontFamily: theme.fontFamily.primary,
-                        fontSize: theme.fontSize.secondary, lineHeight: theme.lineHeight,
+                        color: theme.color.primary,
+                        fontSize: theme.fontSize.secondary * 0.88,
+                        lineHeight: theme.lineHeight,
                       }}
                     >
                       {item.label}
                     </p>
                     <p
                       className="m-0 min-h-[55px] font-medium"
-                      style={{ color: theme.color.text, fontSize: theme.fontSize.tertiary, lineHeight: theme.lineHeight, }}
+                      style={{
+                        color: theme.color.text,
+                        fontSize: theme.fontSize.tertiary,
+                        lineHeight: theme.lineHeight,
+                      }}
                     >
                       {item.desc}
                     </p>

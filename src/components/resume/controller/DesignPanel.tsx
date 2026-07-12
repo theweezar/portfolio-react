@@ -16,6 +16,7 @@ import { saveThemeToStorage } from "../../../context/themeStorage";
 import { COLOR_PALETTES, findPaletteId } from "./colorPalettes";
 import { FONT_OPTIONS } from "./fontOptions";
 import { levelToPx, pxToLevel, type FontSizeTier } from "./fontSizeScale";
+import { levelToPx as lineHeightLevelToPx, pxToLevel as lineHeightPxToLevel } from "./lineHeightScale";
 
 interface Props {
   onClose: () => void;
@@ -57,7 +58,7 @@ export default function DesignPanel({ onClose }: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 ">
       <FieldGroup>
         <FieldSet>
           <FieldLegend>Layout</FieldLegend>
@@ -67,7 +68,7 @@ export default function DesignPanel({ onClose }: Props) {
               <Slider
                 id="page-padding"
                 min={15}
-                max={60}
+                max={75}
                 step={15}
                 value={[theme.pagePadding]}
                 onValueChange={(value) =>
@@ -163,12 +164,12 @@ export default function DesignPanel({ onClose }: Props) {
             <FieldContent>
               <Slider
                 id="line-height"
-                min={1}
-                max={3}
+                min={0}
+                max={10}
                 step={1}
-                value={[theme.lineHeight]}
+                value={[lineHeightPxToLevel(theme.lineHeight)]}
                 onValueChange={(value) =>
-                  dispatch({ type: "UPDATE_THEME", payload: { lineHeight: firstValue(value) } })
+                  dispatch({ type: "UPDATE_THEME", payload: { lineHeight: lineHeightLevelToPx(firstValue(value)) } })
                 }
               />
             </FieldContent>

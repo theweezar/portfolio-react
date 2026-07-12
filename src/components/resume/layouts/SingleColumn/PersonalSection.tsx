@@ -1,19 +1,11 @@
-import { forwardRef, type ReactNode } from "react";
+import { forwardRef } from "react";
 import { useTemplateTheme } from "../../../../context/useTemplateTheme";
 import type { MetaFieldName, PersonalData } from "../../../../types/resume";
-import { CalendarIcon, LinkIcon, LocationIcon } from "../../../icon";
+import { FontAWSIcon } from "./FontAWSIcon";
 
 interface Props {
   data: PersonalData;
 }
-
-const FONT_ICON_CLASS: Partial<Record<MetaFieldName, string>> = {
-  phone: "resume-icon-42-free-call-phone",
-  email: "resume-icon-email-01",
-  facebook: "resume-icon-25-free-facebook",
-  twitter: "resume-icon-29-twitter",
-  instagram: "resume-icon-28-instagram",
-};
 
 const META_LINK_HREF: Partial<Record<MetaFieldName, (value: string) => string>> = {
   phone: (value) => `tel:${value.replace(/[^\d+]/g, "")}`,
@@ -23,15 +15,6 @@ const META_LINK_HREF: Partial<Record<MetaFieldName, (value: string) => string>> 
   twitter: (value) => value,
   instagram: (value) => value,
 };
-
-function renderMetaIcon(name: MetaFieldName, color: string): ReactNode {
-  if (name === "birthdate") return <CalendarIcon width={14} height={14} />;
-  if (name === "address") return <LocationIcon width={14} height={14} />;
-  if (name === "linkedin") return <LinkIcon width={14} height={14} />;
-  const iconClass = FONT_ICON_CLASS[name];
-  if (!iconClass) return null;
-  return <i className={`icon ${iconClass} text-sm`} style={{ color }} />;
-}
 
 const PersonalSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
   const { theme } = useTemplateTheme();
@@ -63,10 +46,12 @@ const PersonalSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
             return (
               <div
                 key={idx}
-                className="mr-4 flex items-center font-bold"
-                style={{ fontSize: theme.fontSize.tertiary, lineHeight: theme.lineHeight, color: theme.color.text }}
+                className="mr-4 mb-2 flex items-center font-bold min-w-[150px] last:mr-0"
+                style={{ fontSize: theme.fontSize.tertiary * 0.92, lineHeight: theme.lineHeight, color: theme.color.text }}
               >
-                <span className="mr-[3px] translate-y-[2px]">{renderMetaIcon(item.name, theme.color.secondary)}</span>
+                <span className="mr-1">
+                  <FontAWSIcon size={13} name={item.name} color={theme.color.secondary} />
+                </span>
                 <span className="translate-y-[1px]">
                   {href ? (
                     <a href={href} className="no-underline" style={{ color: theme.color.text }}>

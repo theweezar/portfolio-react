@@ -36,7 +36,7 @@ export default function SingleColumnLayout({ data }: ResumeLayoutProps) {
         sectionOrder={layoutConfig.sections.filter((section) => section.active).map((section) => section.name)}
         getRef={getRef}
       />
-      <div>
+      <div id="pageContainer">
         {pages.map((page, pageIdx) => (
           <Page
             key={pageIdx}
