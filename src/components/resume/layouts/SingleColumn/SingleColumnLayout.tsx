@@ -10,7 +10,7 @@ import { useMemo } from "react";
 
 const layoutConfig = rawLayoutConfig as LayoutConfig;
 
-export default function SingleColumnLayout({ data, hasBorder }: ResumeLayoutProps) {
+export default function SingleColumnLayout({ data }: ResumeLayoutProps) {
   const { theme } = useTemplateTheme();
   const paginationConfig = useMemo(
     () => ({
@@ -40,7 +40,6 @@ export default function SingleColumnLayout({ data, hasBorder }: ResumeLayoutProp
         {pages.map((page, pageIdx) => (
           <Page
             key={pageIdx}
-            hasBorder={hasBorder}
             maxWidth={layoutConfig.page.maxWidth}
             maxHeight={layoutConfig.page.maxHeight}
             padding={theme.pagePadding}

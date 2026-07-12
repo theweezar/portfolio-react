@@ -4,12 +4,14 @@ import SingleColumnLayout from "./SingleColumn/SingleColumnLayout";
 
 export interface LayoutDefinition {
   label: string;
+  description: string;
   component: ComponentType<ResumeLayoutProps>;
 }
 
 export const RESUME_LAYOUTS = {
   singleColumn: {
     label: "Single Column",
+    description: "A single, continuously paginated column — classic resume layout.",
     component: SingleColumnLayout,
   },
 } satisfies Record<string, LayoutDefinition>;

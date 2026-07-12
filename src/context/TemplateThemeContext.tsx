@@ -1,6 +1,7 @@
 import { useReducer, type ReactNode } from "react";
 import singleColumnConfig from "../components/resume/layouts/SingleColumn/config.json";
 import { TemplateThemeContext } from "./templateThemeContextObject";
+import { loadStoredTheme } from "./themeStorage";
 import type { TemplateThemeAction, TemplateThemeState } from "./templateTheme.types";
 
 const INITIAL_THEME: TemplateThemeState = {
@@ -41,6 +42,6 @@ function themeReducer(state: TemplateThemeState, action: TemplateThemeAction): T
 }
 
 export function TemplateThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, dispatch] = useReducer(themeReducer, INITIAL_THEME);
+  const [theme, dispatch] = useReducer(themeReducer, INITIAL_THEME, loadStoredTheme);
   return <TemplateThemeContext.Provider value={{ theme, dispatch }}>{children}</TemplateThemeContext.Provider>;
 }
