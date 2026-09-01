@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useTemplateTheme } from "../../../../context/useTemplateTheme";
+import type { TemplateThemeState } from "../../../../context/templateTheme.types";
 import SectionTitle from "./SectionTitle";
 import Divider from "./Divider";
 import { FontAWSIcon } from "./FontAWSIcon";
@@ -19,15 +19,15 @@ interface Props {
   title: string;
   items: ExperienceLikeItem[];
   itemIndices?: number[];
+  theme: TemplateThemeState;
 }
 
-const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, itemIndices }, ref) => {
-  const { theme } = useTemplateTheme();
+const ExperienceSection = forwardRef<HTMLElement, Props>(({ id, title, items, itemIndices, theme }, ref) => {
   const indices = itemIndices ?? items.map((_, idx) => idx);
 
   return (
     <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id={id}>
-      <SectionTitle>{title}</SectionTitle>
+      <SectionTitle theme={theme}>{title}</SectionTitle>
       {indices.map((idx, pos) => {
         const item = items[idx];
         return (

@@ -1,18 +1,17 @@
 import { forwardRef } from "react";
-import { useTemplateTheme } from "../../../../context/useTemplateTheme";
+import type { TemplateThemeState } from "../../../../context/templateTheme.types";
 import type { CertificationsData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 
 interface Props {
   data: CertificationsData;
+  theme: TemplateThemeState;
 }
 
-const CertificationsSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
-  const { theme } = useTemplateTheme();
-
+const CertificationsSection = forwardRef<HTMLElement, Props>(({ data, theme }, ref) => {
   return (
     <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id="certifications">
-      <SectionTitle>Certifications</SectionTitle>
+      <SectionTitle theme={theme}>Certifications</SectionTitle>
       <div className="flex flex-row flex-wrap">
         {data.items.map((item, idx) => (
           <div key={idx} className="max-w-[50%] flex-[0_0_50%]">

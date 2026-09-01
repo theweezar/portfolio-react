@@ -1,3 +1,4 @@
+import type { TemplateThemeState } from "../../../../context/templateTheme.types";
 import type { ResumeData, SectionId } from "../../../../types/resume";
 import ResumeSection from "./ResumeSections";
 
@@ -5,11 +6,12 @@ interface Props {
   data: ResumeData;
   maxWidth: number;
   padding: number;
+  theme: TemplateThemeState;
   sectionOrder: SectionId[];
   getRef: (sectionId: SectionId) => (el: HTMLElement | null) => void;
 }
 
-export default function MeasureContainer({ data, maxWidth, padding, sectionOrder, getRef }: Props) {
+export default function MeasureContainer({ data, maxWidth, padding, theme, sectionOrder, getRef }: Props) {
   return (
     <div
       aria-hidden
@@ -17,7 +19,7 @@ export default function MeasureContainer({ data, maxWidth, padding, sectionOrder
       style={{ width: maxWidth, padding }}
     >
       {sectionOrder.map((sectionId) => (
-        <ResumeSection key={sectionId} ref={getRef(sectionId)} sectionId={sectionId} data={data} />
+        <ResumeSection key={sectionId} ref={getRef(sectionId)} sectionId={sectionId} data={data} theme={theme} />
       ))}
     </div>
   );

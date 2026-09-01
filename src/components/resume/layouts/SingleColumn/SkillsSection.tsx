@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useTemplateTheme } from "../../../../context/useTemplateTheme";
+import type { TemplateThemeState } from "../../../../context/templateTheme.types";
 import type { SkillsData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 import Divider from "./Divider";
@@ -8,14 +8,13 @@ interface Props {
   id: string;
   title: string;
   data: SkillsData;
+  theme: TemplateThemeState;
 }
 
-const SkillsSection = forwardRef<HTMLElement, Props>(({ id, title, data }, ref) => {
-  const { theme } = useTemplateTheme();
-
+const SkillsSection = forwardRef<HTMLElement, Props>(({ id, title, data, theme }, ref) => {
   return (
     <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id={id}>
-      <SectionTitle>{title}</SectionTitle>
+      <SectionTitle theme={theme}>{title}</SectionTitle>
       <div>
         <ul className="m-0 list-none p-0">
           {data.items.map((item, idx) => (

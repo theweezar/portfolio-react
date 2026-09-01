@@ -1,19 +1,18 @@
 import { forwardRef } from "react";
-import { useTemplateTheme } from "../../../../context/useTemplateTheme";
+import type { TemplateThemeState } from "../../../../context/templateTheme.types";
 import type { EducationData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 import { FontAWSIcon } from "./FontAWSIcon";
 
 interface Props {
   data: EducationData;
+  theme: TemplateThemeState;
 }
 
-const EducationSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
-  const { theme } = useTemplateTheme();
-
+const EducationSection = forwardRef<HTMLElement, Props>(({ data, theme }, ref) => {
   return (
     <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id="education">
-      <SectionTitle>Education</SectionTitle>
+      <SectionTitle theme={theme}>Education</SectionTitle>
       <div>
         {data.items.map((item, idx) => (
           <div key={idx}>

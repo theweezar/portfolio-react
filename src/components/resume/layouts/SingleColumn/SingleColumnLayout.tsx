@@ -27,28 +27,32 @@ export default function SingleColumnLayout({ data }: ResumeLayoutProps) {
     data,
   );
 
+  const pageConfig = {
+    maxWidth: layoutConfig.page.maxWidth,
+    maxHeight: layoutConfig.page.maxHeight,
+    padding: theme.pagePadding,
+    pageBorder: theme.pageBorder,
+  };
+
   return (
-    <div className="flex justify-center print:py-0 leading-[1.25]">
+    <div className="flex justify-center print:py-0">
       <MeasureContainer
         data={data}
         maxWidth={layoutConfig.page.maxWidth}
         padding={theme.pagePadding}
+        theme={theme}
         sectionOrder={layoutConfig.sections.filter((section) => section.active).map((section) => section.name)}
         getRef={getRef}
       />
-      <div id="pageContainer">
+      <div id="pageContainer" className="relative">
         {pages.map((page, pageIdx) => (
-          <Page
-            key={pageIdx}
-            maxWidth={layoutConfig.page.maxWidth}
-            maxHeight={layoutConfig.page.maxHeight}
-            padding={theme.pagePadding}
-          >
+          <Page key={pageIdx} pageConfig={pageConfig}>
             {page.map((block, blockIdx) => (
               <ResumeSection
                 key={`${block.sectionId}-${blockIdx}`}
                 sectionId={block.sectionId}
                 data={data}
+                theme={theme}
                 itemIndices={block.itemIndices}
               />
             ))}

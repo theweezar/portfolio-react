@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import type { TemplateThemeState } from "../../../../context/templateTheme.types";
 import type { ResumeData, SectionId } from "../../../../types/resume";
 import PersonalSection from "./PersonalSection";
 import ProfileSection from "./ProfileSection";
@@ -11,19 +12,22 @@ import CertificationsSection from "./CertificationsSection";
 interface Props {
   sectionId: SectionId;
   data: ResumeData;
+  theme: TemplateThemeState;
   itemIndices?: number[];
 }
 
-const ResumeSection = forwardRef<HTMLElement, Props>(({ sectionId, data, itemIndices }, ref) => {
+const ResumeSection = forwardRef<HTMLElement, Props>(({ sectionId, data, theme, itemIndices }, ref) => {
   switch (sectionId) {
     case "personal":
-      return <PersonalSection ref={ref} data={data.personal} />;
+      return <PersonalSection ref={ref} data={data.personal} theme={theme} />;
     case "profile":
-      return <ProfileSection ref={ref} data={data.profile} />;
+      return <ProfileSection ref={ref} data={data.profile} theme={theme} />;
     case "techSkills":
-      return <SkillsSection ref={ref} id="techSkills" title="Technical Skills" data={data.techSkills} />;
+      return (
+        <SkillsSection ref={ref} id="techSkills" title="Technical Skills" data={data.techSkills} theme={theme} />
+      );
     case "softSkills":
-      return <SkillsSection ref={ref} id="softSkills" title="Soft Skills" data={data.softSkills} />;
+      return <SkillsSection ref={ref} id="softSkills" title="Soft Skills" data={data.softSkills} theme={theme} />;
     case "experience":
       return (
         <ExperienceSection
@@ -32,6 +36,7 @@ const ResumeSection = forwardRef<HTMLElement, Props>(({ sectionId, data, itemInd
           title="Experience"
           items={data.experience.items}
           itemIndices={itemIndices}
+          theme={theme}
         />
       );
     case "projects":
@@ -42,14 +47,15 @@ const ResumeSection = forwardRef<HTMLElement, Props>(({ sectionId, data, itemInd
           title="Projects"
           items={data.projects.items}
           itemIndices={itemIndices}
+          theme={theme}
         />
       );
     case "achievements":
-      return <AchievementsSection ref={ref} data={data.achievements} />;
+      return <AchievementsSection ref={ref} data={data.achievements} theme={theme} />;
     case "education":
-      return <EducationSection ref={ref} data={data.education} />;
+      return <EducationSection ref={ref} data={data.education} theme={theme} />;
     case "certifications":
-      return <CertificationsSection ref={ref} data={data.certifications} />;
+      return <CertificationsSection ref={ref} data={data.certifications} theme={theme} />;
     default:
       return null;
   }

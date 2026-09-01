@@ -11,13 +11,13 @@ import {
 } from "@/shadcn/components/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shadcn/components/ui/select";
 import { Slider } from "@/shadcn/components/ui/slider";
+import { useEffect } from "react";
 import { useTemplateTheme } from "../../../context/useTemplateTheme";
 import { saveThemeToStorage } from "../../../context/themeStorage";
 import { COLOR_PALETTES, findPaletteId } from "./colorPalettes";
 import { FONT_OPTIONS } from "./fontOptions";
 import { levelToPx, pxToLevel, type FontSizeTier } from "./fontSizeScale";
 import { levelToPx as lineHeightLevelToPx, pxToLevel as lineHeightPxToLevel } from "./lineHeightScale";
-
 interface Props {
   onClose: () => void;
 }
@@ -36,6 +36,10 @@ export default function DesignPanel({ onClose }: Props) {
   const { theme, dispatch } = useTemplateTheme();
   const selectedPaletteId = findPaletteId(theme.color) ?? COLOR_PALETTES[0].id;
 
+  useEffect(() => {
+    saveThemeToStorage(theme);
+  }, [theme]);
+
   const handleFontSizeChange = (tier: FontSizeTier) => (value: number | readonly number[]) => {
     dispatch({ type: "UPDATE_FONT_SIZE", payload: { [tier]: levelToPx(tier, firstValue(value)) } });
   };
@@ -50,11 +54,21 @@ export default function DesignPanel({ onClose }: Props) {
   };
 
   const handleDownload = () => {
-    window.print();
-  };
+    const previousPageBorder = theme.pageBorder;
+    dispatch({ type: "UPDATE_THEME", payload: { pageBorder: false } });
+    onClose();
 
-  const handleSave = () => {
-    saveThemeToStorage(theme);
+    const restorePageBorder = () => {
+      dispatch({ type: "UPDATE_THEME", payload: { pageBorder: previousPageBorder } });
+      window.removeEventListener("afterprint", restorePageBorder);
+    };
+    window.addEventListener("afterprint", restorePageBorder);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.print();
+      });
+    });
   };
 
   return (
@@ -214,14 +228,9 @@ export default function DesignPanel({ onClose }: Props) {
         <Button className="w-full" onClick={handleDownload}>
           Download CV
         </Button>
-        <div className="flex gap-2">
-          <Button variant="secondary" className="flex-1" onClick={handleSave}>
-            Save
-          </Button>
-          <Button variant="outline" className="flex-1" onClick={onClose}>
-            Close
-          </Button>
-        </div>
+        <Button variant="outline" className="w-full" onClick={onClose}>
+          Close
+        </Button>
       </DrawerFooter>
     </div>
   );

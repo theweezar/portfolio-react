@@ -18,6 +18,7 @@ export interface ThemeFontSize {
 export interface TemplateThemeState {
   pagePadding: number;
   sectionPadding: number;
+  pageBorder: boolean;
   color: ThemeColor;
   fontFamily: ThemeFontFamily;
   fontSize: ThemeFontSize;

@@ -7,6 +7,7 @@ import type { TemplateThemeAction, TemplateThemeState } from "./templateTheme.ty
 const INITIAL_THEME: TemplateThemeState = {
   pagePadding: singleColumnConfig.page.padding,
   sectionPadding: singleColumnConfig.page.sectionPadding,
+  pageBorder: true,
   color: {
     primary: "#19273c",
     secondary: "#c4881c",

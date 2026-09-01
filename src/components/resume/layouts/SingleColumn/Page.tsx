@@ -1,16 +1,27 @@
 import type { ReactNode } from "react";
+import { cn } from "@/shadcn/lib/utils";
 
-interface Props {
-  children: ReactNode;
+export interface PageConfig {
   maxWidth: number;
   maxHeight: number;
   padding: number;
+  pageBorder: boolean;
 }
 
-export default function Page({ children, maxWidth, maxHeight, padding }: Props) {
+interface Props {
+  children: ReactNode;
+  pageConfig: PageConfig;
+}
+
+export default function Page({ children, pageConfig }: Props) {
+  const { maxWidth, maxHeight, padding, pageBorder } = pageConfig;
+
   return (
     <div
-      className="relative mx-auto box-border overflow-visible bg-paper print:break-after-page border-1 border-solid"
+      className={cn(
+        "page relative mx-auto box-border overflow-visible bg-paper print:break-after-page",
+        pageBorder && "border-1 border-solid"
+      )}
       style={{
         width: maxWidth,
         minHeight: maxHeight,

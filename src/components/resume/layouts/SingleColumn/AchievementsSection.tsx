@@ -1,19 +1,18 @@
 import { forwardRef } from "react";
-import { useTemplateTheme } from "../../../../context/useTemplateTheme";
+import type { TemplateThemeState } from "../../../../context/templateTheme.types";
 import type { AchievementsData } from "../../../../types/resume";
 import SectionTitle from "./SectionTitle";
 import Divider from "./Divider";
 
 interface Props {
   data: AchievementsData;
+  theme: TemplateThemeState;
 }
 
-const AchievementsSection = forwardRef<HTMLElement, Props>(({ data }, ref) => {
-  const { theme } = useTemplateTheme();
-
+const AchievementsSection = forwardRef<HTMLElement, Props>(({ data, theme }, ref) => {
   return (
     <section ref={ref} style={{ marginBottom: theme.sectionPadding }} id="achievements">
-      <SectionTitle>Achievements</SectionTitle>
+      <SectionTitle theme={theme}>Achievements</SectionTitle>
       <div className="flex flex-row flex-wrap">
         {data.columns.map((column, colIdx) => (
           <div key={colIdx} className={`flex-[0_0_50%] max-w-[50%] ${colIdx === 0 ? "pr-3" : "pl-3"}`}>

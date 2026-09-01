@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
-import { useTemplateTheme } from "../../../../context/useTemplateTheme";
+import type { TemplateThemeState } from "../../../../context/templateTheme.types";
 
 interface Props {
   children: ReactNode;
+  theme: TemplateThemeState;
 }
 
-export default function SectionTitle({ children }: Props) {
-  const { theme } = useTemplateTheme();
-
+export default function SectionTitle({ children, theme }: Props) {
   return (
     <div
       className="section-title mb-4 border-b-[3px] pb-1 font-medium uppercase"
