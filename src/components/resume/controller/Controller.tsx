@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useIsMobile } from "@/shadcn/hooks/use-mobile"
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Settings02Icon } from "@hugeicons/core-free-icons";
@@ -18,6 +18,16 @@ interface Props {
 export default function Controller({ layoutKey, onLayoutChange }: Props) {
   const [open, setOpen] = useState(false);
   const isMobile = useIsMobile()
+  useEffect(() => {
+    if (!open) return
+    const html = document.documentElement
+    const prev = html.style.overflow
+    html.style.overflow = "hidden"
+    return () => {
+      html.style.overflow = prev
+    }
+  }, [open])
+
   const swipeDirection = isMobile ? "down" : "right"
 
   return (
@@ -34,7 +44,7 @@ export default function Controller({ layoutKey, onLayoutChange }: Props) {
         <HugeiconsIcon icon={Settings02Icon} strokeWidth={2} />
       </DrawerTrigger>
       <DrawerContent>
-        <DrawerHeader>
+        <DrawerHeader className="mb-3">
           <DrawerTitle>Resume Controller</DrawerTitle>
         </DrawerHeader>
         <Tabs defaultValue="design" className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden px-4 pb-4">

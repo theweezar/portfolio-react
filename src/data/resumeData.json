@@ -59,16 +59,35 @@
     "items": [
       {
         "role": "Full-stack Developer",
-        "company": "5DLA",
-        "time": "09/2025 - Present",
+        "company": "WACONTRE",
+        "time": "04/2026 - Present",
         "location": "Ho Chi Minh City, Vietnam",
         "bullets": [
-          "<strong>Tech stacks: Shopify Liquid, JavaScript, Node.js, Webpack, jQuery, Bootstrap, GitHub Action.</strong>",
-          "Developed a Shopify e-commerce theme, supporting both B2C and B2B sales models, leveraging AI tools to accelerate development.",
-          "Implemented multi-language and currency support to enable internationalization and improved user experience.",
-          "Implemented tracking tools to support marketing performance monitoring and data insights.",
-          "Collaborated with stakeholders to deliver scalable storefront capabilities aligned with business and branding requirements.",
-          "Managed theme environments and deployments using Shopify CLI and GitHub Actions to automate workflows across development and production stores."
+          "<strong>Tech stacks: PHP, Laravel, Next.js, React, TypeScript, Tailwind CSS, MySQL, Redis, Ubuntu, Nginx, PM2, Bitbucket Pipelines, Playwright.</strong>",
+          "Work on Viecoi, a job search and recruitment platform for job seekers and employers, building features across a Laravel back end and a Next.js front end.",
+          "Build and maintain Laravel REST APIs (v3) for job search, SEO data, layout content, and employer and candidate workflows, with Swagger documentation for the front-end team.",
+          "Help migrate the public website from Laravel-rendered pages to a Next.js app with server-side rendering, covering job search pages, SEO metadata, redirects, and multi-language routes (Vietnamese, English, Japanese).",
+          "Build reusable React components, such as the shared job search box and hot-company carousel, so pages stay consistent and are easier to maintain.",
+          "Design and tune MySQL queries and caching with Redis to keep candidate and job search fast as data grows.",
+          "Host and operate applications on Ubuntu virtual machines, managing Nginx, PM2 processes, and separate staging and production environments.",
+          "Wrote Bash tools for secure server access, file uploads, and repeatable Next.js deployments with dry-run checks and port verification.",
+          "Use Bitbucket Pipelines and release runbooks for build and deployment automation, and cover key flows with Playwright and Node.js tests."
+        ]
+      },
+      {
+        "role": "Full-stack Developer",
+        "company": "5DLA",
+        "time": "09/2025 - 10/2026",
+        "location": "Ho Chi Minh City, Vietnam",
+        "bullets": [
+          "<strong>Tech stacks: Shopify Liquid, JavaScript, Node.js, TypeScript, React, Vite, Webpack, jQuery, Bootstrap, Shopify CLI, Shopify Admin GraphQL API, GitHub Actions.</strong>",
+          "Built and maintain a custom Shopify theme (91 sections, 131 snippets) for a multi-market storefront that supports both B2C and B2B sales, using AI coding tools to speed up delivery.",
+          "Added multi-language and multi-currency support so customers in each market see their own language, pricing, and a consistent shopping experience.",
+          "Set up analytics and marketing tracking to give the team reliable data on campaign performance and customer behavior.",
+          "Built reusable theme features such as product compare, wishlist, advanced filtering, and validated forms with file upload and image compression.",
+          "Created internal tools with React, Vite, and Node.js to bulk-edit products, collections, menus, and pages. The tools sync product data from CSV files, fetch it from storefronts, and use the Shopify Admin API, which cuts down on repetitive manual work.",
+          "Worked with the business and branding teams to turn requirements into scalable, maintainable storefront features.",
+          "Automated theme builds and deployments to development and production stores with Shopify CLI, Webpack, and GitHub Actions."
         ]
       },
       {
