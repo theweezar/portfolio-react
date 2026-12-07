@@ -63,15 +63,14 @@
         "time": "04/2026 - Present",
         "location": "Ho Chi Minh City, Vietnam",
         "bullets": [
-          "<strong>Tech stacks: PHP, Laravel, Next.js, React, TypeScript, Tailwind CSS, MySQL, Redis, Ubuntu, Nginx, PM2, Bitbucket Pipelines, Playwright.</strong>",
-          "Work on Viecoi, a job search and recruitment platform for job seekers and employers, building features across a Laravel back end and a Next.js front end.",
-          "Build and maintain Laravel REST APIs (v3) for job search, SEO data, layout content, and employer and candidate workflows, with Swagger documentation for the front-end team.",
-          "Help migrate the public website from Laravel-rendered pages to a Next.js app with server-side rendering, covering job search pages, SEO metadata, redirects, and multi-language routes (Vietnamese, English, Japanese).",
-          "Build reusable React components, such as the shared job search box and hot-company carousel, so pages stay consistent and are easier to maintain.",
-          "Design and tune MySQL queries and caching with Redis to keep candidate and job search fast as data grows.",
-          "Host and operate applications on Ubuntu virtual machines, managing Nginx, PM2 processes, and separate staging and production environments.",
-          "Wrote Bash tools for secure server access, file uploads, and repeatable Next.js deployments with dry-run checks and port verification.",
-          "Use Bitbucket Pipelines and release runbooks for build and deployment automation, and cover key flows with Playwright and Node.js tests."
+          "<strong>Tech stacks: PHP, Laravel, Next.js, React, TypeScript, MySQL, Redis, Ubuntu, Nginx, PM2, Bitbucket Pipelines, Playwright.</strong>",
+          "Build features for Viecoi, a job search and recruitment platform, across a Laravel REST API back end and a Next.js front end.",
+          "Help migrate the public website to server-side rendered Next.js, covering job search, SEO metadata, redirects, and multi-language routes (Vietnamese, English, Japanese).",
+          "Improved Core Web Vitals: cut Poor URLs by about 99.5% (from ~9,000 to ~44) and grew Good URLs nearly 7x (from ~1,200 to ~8,000) in Google Search Console.",
+          "Integrated ZaloPay as a payment gateway so employers can purchase recruitment packages online.",
+          "Tune MySQL queries and Redis caching to keep job and candidate search fast as data grows.",
+          "Host and operate applications on Ubuntu VMs with Nginx and PM2. Built the Next.js release pipeline with Bitbucket Pipelines and a Bash deploy script, so builds run in CI and releases reach staging and production in one step.",
+          "Write technical documentation and release runbooks, and cover key flows with Playwright and Node.js tests."
         ]
       },
       {
@@ -240,6 +239,19 @@
   },
   "projects": {
     "items": [
+      {
+        "role": "viecoi.vn",
+        "time": "04/2026 - Present",
+        "location": "Ho Chi Minh City, Vietnam",
+        "url": "https://viecoi.vn/",
+        "listTitle": "Summary",
+        "bullets": [
+          "Work on Viecoi, a Vietnamese online job marketplace that connects job seekers with employers, available in Vietnamese, English, and Japanese.",
+          "Help job seekers find the right job faster through better job and company search, clear job details, quick applications, and tools such as an AI-assisted resume builder and salary guides.",
+          "Help employers find and hire talent by supporting job posting, candidate search, and paid recruitment packages, with a smooth purchase and account experience.",
+          "Support a major website upgrade that makes pages load faster and rank better on search engines, bringing more visitors and applications to the platform while keeping the site running without interruption."
+        ]
+      },
       {
         "role": "5DLA",
         "time": "09/2025 - Present",

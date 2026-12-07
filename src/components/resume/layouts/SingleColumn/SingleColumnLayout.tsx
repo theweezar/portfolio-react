@@ -31,7 +31,6 @@ export default function SingleColumnLayout({ data }: ResumeLayoutProps) {
     maxWidth: layoutConfig.page.maxWidth,
     maxHeight: layoutConfig.page.maxHeight,
     padding: theme.pagePadding,
-    pageBorder: theme.pageBorder,
   };
 
   return (

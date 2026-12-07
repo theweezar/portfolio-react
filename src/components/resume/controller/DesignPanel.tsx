@@ -54,12 +54,13 @@ export default function DesignPanel({ onClose }: Props) {
   };
 
   const handleDownload = () => {
-    const previousPageBorder = theme.pageBorder;
-    dispatch({ type: "UPDATE_THEME", payload: { pageBorder: false } });
+    const root = document.documentElement;
+    // Hide the page border (transparent keeps layout unchanged), then print once it is painted.
+    root.classList.add("hide-page-border");
     onClose();
 
     const restorePageBorder = () => {
-      dispatch({ type: "UPDATE_THEME", payload: { pageBorder: previousPageBorder } });
+      root.classList.remove("hide-page-border");
       window.removeEventListener("afterprint", restorePageBorder);
     };
     window.addEventListener("afterprint", restorePageBorder);

@@ -141,3 +141,7 @@ body {
     @apply font-sans;
   }
 }
+/* Hides the resume page border while preparing to print */
+.hide-page-border .page {
+  border-color: transparent;
+}

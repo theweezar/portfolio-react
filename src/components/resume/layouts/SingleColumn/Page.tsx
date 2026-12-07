@@ -5,7 +5,6 @@ export interface PageConfig {
   maxWidth: number;
   maxHeight: number;
   padding: number;
-  pageBorder: boolean;
 }
 
 interface Props {
@@ -14,13 +13,13 @@ interface Props {
 }
 
 export default function Page({ children, pageConfig }: Props) {
-  const { maxWidth, maxHeight, padding, pageBorder } = pageConfig;
+  const { maxWidth, maxHeight, padding } = pageConfig;
 
   return (
     <div
       className={cn(
         "page relative mx-auto box-border overflow-visible bg-paper print:break-after-page",
-        pageBorder && "border-1 border-solid"
+        "border-1 border-solid"
       )}
       style={{
         width: maxWidth,
